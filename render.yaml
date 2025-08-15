@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sparkster-ai
+    env: node
+    plan: free
+    autoDeploy: true
+    buildCommand: 'npm install'
+    startCommand: 'node server.js'
+    envVars:
+      - key: API_BASE
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: MODEL
+        sync: false
+      - key: MAX_TOKENS
+        value: '1024'
+      - key: TEMPERATURE
+        value: '0.7'
